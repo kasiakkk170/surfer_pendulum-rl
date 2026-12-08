@@ -3,20 +3,28 @@ from typing import Optional
 import numpy as np
 import gymnasium as gym
 from gymnasium import spaces
-
-
+"""
+WEEK 1
+Modifications:
+-envirnomne nt: pendulum-v
+-modifi
+-reset,step follow gymnasium api, environment registered, check_env
+"""
 def angle_normalize(x: float) -> float:
     return ((x + np.pi) % (2 * np.pi)) - np.pi
 
-
-class SurferPendulumEnv(gym.Env):
+"""
+What creates the environment (add full description + modifications, use from github, and put under the class)
+"""
+class SurferPendulumEnv(gym.Env): 
     """
+    Modifications:
     Zmodyfikowane środowisko Pendulum-v1 jako 'Surfer na fali':
     - Zewnętrzne zakłócenia od fali (suma dwóch fal sinusoidalnych) wytrącają surfera z równowagi.
     - Rozszerzona przestrzeń obserwacji o informację o aktualnej fali i jej zmianie.
     - Zmodyfikowana nagroda (bonus za strefę równowagi) oraz warunek upadku do wody (terminated).
     """
-    gym.register(
+    gym.register( # shouldn't it be make???
     id="SurferPendulum-v0",
     entry_point="surfer_env:SurferPendulumEnv",
 )
